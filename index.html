@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonight's Pick</title>
+  <meta name="description" content="Pick 3 titles you love and get movie or TV recommendations with the reason behind each one. Works for two people.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Tonight's Pick</h1>
+    <p class="sub">Tell us 3 titles you love. We'll find what fits your taste, and say why.</p>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="panel">
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-label="Movies or TV">
+          <label><input type="radio" name="mode" value="movie" checked><span>Movies</span></label>
+          <label><input type="radio" name="mode" value="tv"><span>TV shows</span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="duo"> Watching with someone</label>
+      </div>
+
+      <div class="people">
+        <div class="person" id="person0">
+          <h2 id="label0">You</h2>
+          <div class="search">
+            <input type="search" id="q0" placeholder="Search a title you love…" autocomplete="off" aria-label="Search a title you love">
+            <ul class="drop" id="drop0" hidden></ul>
+          </div>
+          <div class="chips" id="chips0"></div>
+          <p class="hint" id="hint0">Pick up to 3.</p>
+        </div>
+        <div class="person" id="person1" hidden>
+          <h2 id="label1">Your partner</h2>
+          <div class="search">
+            <input type="search" id="q1" placeholder="Search a title they love…" autocomplete="off" aria-label="Search a title your partner loves">
+            <ul class="drop" id="drop1" hidden></ul>
+          </div>
+          <div class="chips" id="chips1"></div>
+          <p class="hint" id="hint1">Pick up to 3.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label>Genre
+          <select id="genre"><option value="">Any</option></select>
+        </label>
+        <label>Min rating
+          <select id="minRating">
+            <option value="0">Any</option>
+            <option value="6">6+</option>
+            <option value="7" selected>7+</option>
+            <option value="8">8+</option>
+          </select>
+        </label>
+        <label id="runtimeWrap">Max length
+          <select id="maxRuntime">
+            <option value="0">Any</option>
+            <option value="100">Under 100 min</option>
+            <option value="120">Under 2 hours</option>
+            <option value="150">Under 2.5 hours</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="go" class="primary">Find something to watch</button>
+        <button id="copy" class="ghost" hidden>Copy link to these results</button>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section id="results" class="results" aria-label="Recommendations"></section>
+  </main>
+
+  <footer>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
